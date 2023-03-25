@@ -1,0 +1,43 @@
+In this project I started with all the HTML rendered correctly with no CSS. Then I made a few tests:
+
+* It is screen reader - proof.
+
+This simple test usually highlights some error, whether it is spelling mistakes or structural mistakes (Have you ever read only the titles and see if they make sense on their own? Most people skim websites by just reading titles)
+
+* You can navigate through buttons or any interactive elements with the tab key.
+
+Some people struggle using a keyboard and so it's important to include them in your conversation.
+
+## Viewport
+
+After that I begin styling. The first magical tricks I used are:
+
+```javascript
+<meta name="viewport" content="width=device-width, initial-scale=1">
+```
+Apple introduced this meta tag in 2007 with the release of the iPhone. 
+
+Note that this tag goes in the `<head>` of the HTML file and not CSS.
+
+The `viewport` is the visible area of the webpage, so for example on a desktop you can resize the window to make it smaller and so part of the site may be hidden and you would need to scroll sideways to see the hidden content. 
+
+The meta tag above is saying the viewport should be as wide as the width of the device, therefore we don't need to scroll sideways anymore which is good news. 
+
+`initial-scale = 1` means the page renders at 100% the width of the the viewport, which is the width of the device.
+
+## Max-width
+
+The second bit of magic is this:
+
+```javascript
+img {
+    max-width: 100%;
+}
+```
+
+All this bit of code is saying is:
+*  All images should grow to be a maximum of 100% of their size.
+*  The image will scale to display as large as it can within their constrain (a `div` or the viewport).
+
+
+ 
