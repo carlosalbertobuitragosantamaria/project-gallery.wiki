@@ -39,5 +39,25 @@ All this bit of code is saying is:
 *  All images should grow to be a maximum of 100% of their size.
 *  The image will scale to display as large as it can within their constrain (a `div` or the viewport).
 
+These two pieces of code should make the site responsive to all screen sizes. 
 
+## Flexbox
+
+We have several sections or cards that display a picture and some description related to it. 
+
+On small screens content is displayed vertically, since we have the restriction of our viewport. All we need to do is style our cards as we wish.
+
+On bigger displays we want to show the cards side by side, and here's when `flexbox` becomes useful:
+
+```javascript
+@media screen and (min-width : 800px) {
+  
+    .cards__container {
+        display: flex;
+        flex-wrap: wrap;
+    }
+}
+```
+
+The above code display the cards side by side but allows them to spread several rows `flex-wrap: wrap;` if needed.
  
