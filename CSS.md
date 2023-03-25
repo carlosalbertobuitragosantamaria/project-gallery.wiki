@@ -62,7 +62,7 @@ On bigger displays we want to show the cards side by side, and here's when `flex
 
 The above code display the cards side by side but allows them to spread several rows `flex-wrap: wrap;` if needed.
 
-## Show More
+## Show More...
 
 Each card has some information that is hidden from view and can be accessed by clicking a button:
 
