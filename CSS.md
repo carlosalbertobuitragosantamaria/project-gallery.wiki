@@ -15,6 +15,7 @@ After that I begin styling. The first magical tricks I used are:
 ```javascript
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ```
+
 Apple introduced this meta tag in 2007 with the release of the iPhone. 
 
 Note that this tag goes in the `<head>` of the HTML file and not CSS.
@@ -60,4 +61,40 @@ On bigger displays we want to show the cards side by side, and here's when `flex
 ```
 
 The above code display the cards side by side but allows them to spread several rows `flex-wrap: wrap;` if needed.
+
+## Show More
+
+Each card has some information that is hidden from view and can be accessed by clicking a button:
+
+First we set the element to `position: absolute;` and its parent element to `position: relative;`.
+
+Then all we need is an event listener to remove the class with `display: none`:
+
+```javascript
+const buttons = document.querySelectorAll('button');
+
+buttons.forEach(button => {
+    const id = button.className;
+    const showMore = document.getElementById(`${id}`); 
+
+    button.addEventListener('click', () => {
+        showMore.classList.toggle('hide');
+    });
+});
+``` 
+
+In order to make this work, each card was set so as to have the button's class the same as the element's id (the one we want to show).
+
+For example, in `card1`:
+
+` const id = button.className` returns `card1`
+
+and 
+
+```javascript
+const showMore = document.getElementById(`${id}`)
+```
+
+ returns the element we're trying to manipulate.
+
  
